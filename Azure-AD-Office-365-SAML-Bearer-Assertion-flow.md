@@ -10,4 +10,36 @@ Ultimately, in the end i came to know that OAuth2 Token endpoint for AAD support
 
 ![](https://github.com/umeshbarapatre/docs/blob/master/1.png)
 
+Now let us understand on how we can actually fetch SAML Asserstion.programatically. this approach is tested with ADFS. However this works with any IDP which is supporting return of  SAML assertion programatically.
+
+OAuth 2.0 SAML Bearer Assertion Flow
+The OAuth 2.0 SAML bearer assertion flow defines how a SAML assertion is used to request an OAuth access token. A SAML assertion is an XML security token issued by an identity provider and consumed by a service provider. The service provider relies on its content to identify the assertion’s subject for security-related purposes.
+
+Pre-Requisites
+1.	There is a trust relationship between the authorization server/environment- O365 and the issuer of the SAML 2.0 bearer assertion, which is the identity provider - ADFS. To configure ADFS for SSO and IDP you may refer to this article
+2.	The application is registered in the office portal with below necessary configurations.Since we are using OAuth V2.0 endpoint,so need to register the application in App registration portal. Below are the steps
+o	Login to the App registration portal (Please note that we are using the v2.0  endpoints for Graph API and hence need to register the application in this portal. Otherwise we could have used the registrations in Azure active directory)
+o	Click "Add an App"
+o	Enter an "Application Name"
+o	Make a note of the Application id (this is referred as client id when required by the application)
+o	Click "Generate New Password" under Application secrets section. Please note that this will be flashed only once in the screen and make sure you note and save it in a safe place 😀
+o	Under section "Microsoft Graph Permissions", add delegated permission for "Tasks.read" since we intend to use the Outlook graph api. 
+o	Click Save for saving the Application related settings and data.
+3.	Postman Tool is required to test the Sample requests in three parts
+Process to fetch the OAuth Token and Access Graph API
+This can be achieved with the POSTMAN tool for POC in three parts as below. The same can be converted to code in any platform of your choice.
+1.	Get the SAML assertion from ADFS
+2.	Get the OAuth2 token using the assertion 
+3.	Get the data with the Oauth token
+Get the SAML assertion from ADFS
+1.  Create a POST request to ADFS endpoint with SOAP envelope to fetch the SAML assertion
+![](https://github.com/umeshbarapatre/docs/blob/master/2.png)
+
+
+Header values as below 
+![](https://github.com/umeshbarapatre/docs/blob/master/3.png)
+
+ADFS request body
+
+![](https://github.com/umeshbarapatre/docs/blob/master/4.png)
 
