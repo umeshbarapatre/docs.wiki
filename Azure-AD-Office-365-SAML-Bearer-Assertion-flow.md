@@ -43,3 +43,31 @@ ADFS request body
 
 ![](https://github.com/umeshbarapatre/docs/blob/master/4.png)
 
+Note : At the end of the post , i have attached the postman export files for reference
+Once,this request is posted successfully, you should receive a SAML Assertion from ADFS  Only the <SAML:Assertion> tag data is required for further requests
+Convert the same to base64 encoding to use in further requests.
+
+Get the OAuth2 token using the assertion 
+In this step ,we will fetch a OAuth2 token using the ADFS assertion response.
+
+1. Create a POST request as shown below with the header values.
+![](https://github.com/umeshbarapatre/docs/blob/master/5.png)
+
+2. In the Body of the request please do the following
+
+Replace client_id, client_secret and assertion (base 64 encoded SAML assertion obtained in step #1)
+
+![](https://github.com/umeshbarapatre/docs/blob/master/6.png)
+
+3. Upon successful request you will receive a access token from Azure active directory.
+
+Get the data with the Oauth token
+1. For the POC we will call Graph API’s (e.g outlook tasks in this example)
+Create a GET request as shown below with the access token fetched in the earlier step.
+![](https://github.com/umeshbarapatre/docs/blob/master/7.png)
+2. Upon successful request , you will receive a json response. 
+
+I would say, there is much more to Azure but i did not find enough documentation to this topic. So for the benefit of the community, I tried jotting down the thoughts. Hope this helps !
+
+
+
